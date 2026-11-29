@@ -8,18 +8,21 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --main: #8d729e;
-  --accent: #d77b83;
-  --bg: #f7f5f8;
-  --text: #39343e;
-  --muted: #928b96;
-  --line: #e9e3eb;
+  --main: #8e343d;
+  --accent: #b65a60;
+  --bg: #171313;
+  --surface: #21191a;
+  --surface-dark: #1b1516;
+  --text: #eadfd5;
+  --muted: #a99a91;
+  --line: #684044;
+  --gold: #b58a72;
 }
 
 * {
@@ -36,9 +39,11 @@ body {
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at 50% 40%, #2a1b1d 0%, transparent 65%),
+    var(--bg);
   color: var(--text);
-  font-family: "Zen Maru Gothic", sans-serif;
+  font-family: "Shippori Mincho", serif;
   display: flex;
   flex-direction: column;
 }
@@ -64,9 +69,10 @@ header {
 
 h1 {
   margin: 0;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: .08em;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  color: #eee2d7;
 }
 
 .subtitle {
@@ -74,7 +80,7 @@ h1 {
   color: var(--muted);
   font-size: 12px;
   font-weight: 400;
-  letter-spacing: .04em;
+  letter-spacing: .08em;
 }
 
 /* メイン画面 */
@@ -108,9 +114,14 @@ main {
   margin-bottom: 10px;
 }
 
+.count::first-letter {
+  color: var(--accent);
+}
+
+/* 結果表示 */
+
 .draw-area {
-  width: 80%;
-  max-width: 600px;
+  width: min(600px, 100%);
   box-sizing: border-box;
   margin: 0 auto;
   min-height: 115px;
@@ -119,33 +130,65 @@ main {
   justify-content: center;
   padding: 12px 8px;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: white;
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, #291b1d, #211819 55%, #2a1a1c);
   text-align: center;
+  position: relative;
+}
+
+.draw-area::before,
+.draw-area::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.draw-area::before {
+  top: -5px;
+  left: -5px;
+}
+
+.draw-area::after {
+  bottom: -5px;
+  right: -5px;
 }
 
 .result {
   width: 100%;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .08em;
+  color: #f0e4d9;
   overflow-wrap: anywhere;
   padding: 6px 8px;
 }
+
+/* 抽選ボタン */
 
 .draw-button {
   display: block;
   width: min(270px, 100%);
   min-height: 55px;
   margin: 20px auto 12px;
-  border: 0;
-  border-radius: 30px;
-  background: linear-gradient(110deg, #9d83b0, #d18b9c);
-  color: white;
+  border: 1px solid #a34d54;
+  border-radius: 2px;
+  background: linear-gradient(120deg, #722b33, #4c2026);
+  color: #f1e3d8;
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  box-shadow: 0 5px 15px #9d83b033;
+  font-weight: 600;
+  letter-spacing: .08em;
+  box-shadow: none;
+  transition: background .2s, border-color .2s;
+}
+
+.draw-button:hover {
+  background: linear-gradient(120deg, #8a343d, #60262d);
+  border-color: #c16b70;
 }
 
 .draw-button:disabled {
@@ -153,23 +196,35 @@ main {
   cursor: not-allowed;
 }
 
+/* リセットボタン */
+
 .reset-button {
   display: block;
   margin: 10px auto;
-  padding: 9px 18px;
-  border: 1px solid #e5bfc3;
-  border-radius: 22px;
-  background: white;
-  color: #bd6873;
+  padding: 9px 22px;
+  border: 1px solid #704047;
+  border-radius: 2px;
+  background: transparent;
+  color: #c9aaa5;
   font-size: 12px;
   font-weight: 500;
+  letter-spacing: .08em;
+  transition: background .2s, color .2s;
 }
+
+.reset-button:hover {
+  background: #352023;
+  color: #f0ddd4;
+}
+
+/* 説明文 */
 
 .note {
   margin: 18px 0;
   color: var(--muted);
   font-size: 11px;
-  line-height: 1.9;
+  line-height: 2;
+  letter-spacing: .03em;
   text-align: center;
 }
 
@@ -181,15 +236,18 @@ main {
   margin: 24px auto 0;
   padding: 5px 8px;
   border: 0;
+  border-top: 1px solid var(--line);
   background: transparent;
-  color: #c5c0c8;
-  font-size: 9px;
+  color: #8d7775;
+  font-size: 10px;
   font-weight: 400;
-  letter-spacing: .08em;
+  letter-spacing: .1em;
+  min-width: 180px;
+  padding-top: 13px;
 }
 
 .admin-toggle:hover {
-  color: #8d8292;
+  color: #d5aaa5;
 }
 
 /* 管理者パネル */
@@ -207,9 +265,10 @@ main {
   overscroll-behavior: contain;
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: white;
-  box-shadow: 0 10px 40px #29202f26;
+  border-radius: 3px;
+  background: #21191a;
+  color: var(--text);
+  box-shadow: 0 10px 40px #00000080;
 }
 
 .panel.visible {
@@ -219,37 +278,49 @@ main {
 .panel h3 {
   margin: 0 0 13px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
+  color: #ead6cb;
 }
 
 .field {
   width: 100%;
   margin: 6px 0;
   padding: 11px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: white;
+  border: 1px solid #594044;
+  border-radius: 2px;
+  background: #181314;
   color: var(--text);
   font-size: 13px;
 }
 
+.field::placeholder {
+  color: #81716f;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
 .action {
   padding: 10px 15px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--main);
-  color: white;
+  border: 1px solid #91434b;
+  border-radius: 2px;
+  background: #713039;
+  color: #f0e2d8;
   font-size: 12px;
   font-weight: 500;
 }
 
 .action.secondary {
-  background: #eee9f0;
-  color: #66596d;
+  border-color: #594044;
+  background: #302326;
+  color: #d2c0b8;
 }
 
 .action.danger {
-  background: #c97780;
+  border-color: #a34a52;
+  background: #87343d;
 }
 
 .admin-row {
@@ -270,7 +341,7 @@ main {
   justify-content: space-between;
   gap: 10px;
   padding: 10px 2px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #443438;
   font-size: 13px;
 }
 
@@ -286,10 +357,10 @@ main {
 
 .item-actions button {
   padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: white;
-  color: var(--muted);
+  border: 1px solid #594044;
+  border-radius: 2px;
+  background: #241b1d;
+  color: #c6aaa5;
   font-size: 11px;
 }
 
@@ -316,6 +387,7 @@ main {
   }
 
   .draw-area {
+    width: 90%;
     min-height: 100px;
     padding: 10px 6px;
   }
@@ -390,15 +462,15 @@ main {
     <div class="count" id="itemCount">読み込み中...</div>
 
     <div class="draw-area">
-      <div id="result" class="result">抽選</div>
+      <div id="result" class="result">Random Pick</div>
     </div>
 
     <button class="draw-button" id="drawButton" onclick="draw()">
-      抽選する
+      🎲 Random Pick
     </button>
 
     <button class="reset-button" onclick="resetDraw()">
-      RESET
+      リセットする
     </button>
 
     <p class="note">
