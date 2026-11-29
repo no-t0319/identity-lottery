@@ -107,11 +107,11 @@ main {
 }
 
 .draw-area {
-  min-height: 145px;
+  min-height: 115px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 22px;
+  padding: 12px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: white;
@@ -119,10 +119,11 @@ main {
 }
 
 .result {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.4;
   overflow-wrap: anywhere;
+  padding: 6px 8px;
 }
 
 .draw-button {
@@ -308,12 +309,14 @@ main {
   }
 
   .draw-area {
-    min-height: 125px;
-    padding: 18px;
+    min-height: 100px;
+    padding: 10px;
   }
 
   .result {
-    font-size: 26px;
+    font-size: 23px;
+    line-height: 1.4;
+    padding: 5px 6px;
   }
 
   .draw-button {
@@ -348,7 +351,7 @@ main {
   }
 
   .draw-area {
-    min-height: 105px;
+    min-height: 95px;
   }
 
   .draw-button {
@@ -406,19 +409,9 @@ main {
   <section id="loginPanel" class="panel">
     <h3>管理者ログイン</h3>
 
-    <input
-      id="email"
-      class="field"
-      type="email"
-      placeholder="メールアドレス"
-    >
+    <input id="email" class="field" type="email" placeholder="メールアドレス">
 
-    <input
-      id="password"
-      class="field"
-      type="password"
-      placeholder="パスワード"
-    >
+    <input id="password" class="field" type="password" placeholder="パスワード">
 
     <div class="admin-row">
       <button class="action" onclick="login()">ログイン</button>
@@ -435,11 +428,7 @@ main {
 
     <h3>項目追加</h3>
 
-    <input
-      id="newItem"
-      class="field"
-      placeholder="追加するキャラクター名"
-    >
+    <input id="newItem" class="field" placeholder="追加するキャラクター名">
 
     <button class="action" onclick="addItem()">項目を追加</button>
 
@@ -447,12 +436,7 @@ main {
 
     <h3>TXT一括登録</h3>
 
-    <textarea
-      id="bulkText"
-      class="field"
-      rows="5"
-      placeholder="キャラクター名を1行ずつ入力"
-    ></textarea>
+    <textarea id="bulkText" class="field" rows="5" placeholder="キャラクター名を1行ずつ入力"></textarea>
 
     <button class="action secondary" onclick="importItems()">
       まとめて登録
@@ -465,17 +449,9 @@ main {
     <div id="adminItems" class="item-list"></div>
 
     <div class="admin-row">
-      <button class="action secondary" onclick="loadItems()">
-        一覧を更新
-      </button>
-
-      <button class="action danger" onclick="logout()">
-        ログアウト
-      </button>
-
-      <button class="action secondary" onclick="closeAdmin()">
-        閉じる
-      </button>
+      <button class="action secondary" onclick="loadItems()">一覧を更新</button>
+      <button class="action danger" onclick="logout()">ログアウト</button>
+      <button class="action secondary" onclick="closeAdmin()">閉じる</button>
     </div>
   </section>
 
