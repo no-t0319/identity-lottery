@@ -109,8 +109,9 @@ main {
 }
 
 .draw-area {
-  width: 100%;
-  min-width: 0;
+  width: min(800px, 100%);
+  box-sizing: border-box;
+  margin: 0 auto;
   min-height: 115px;
   display: flex;
   align-items: center;
