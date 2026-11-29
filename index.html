@@ -465,7 +465,7 @@ main {
     <div class="count" id="itemCount">読み込み中...</div>
 
     <div class="draw-area">
-      <div id="result" class="result">Random Pick</div>
+      <div id="result" class="result">ROULETTE</div>
     </div>
 
     <button class="draw-button" id="drawButton" onclick="draw()">
@@ -631,7 +631,7 @@ function draw() {
 function resetDraw() {
   localStorage.removeItem(storageKey());
 
-  document.getElementById("result").textContent = "ALL Clear";
+  document.getElementById("result").textContent = "RESTART";
   document.getElementById("itemCount").textContent =
     items.length + " / " + items.length + " 件";
 }
