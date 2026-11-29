@@ -610,7 +610,7 @@ function draw() {
   const remaining = items.filter(item => !drawn.includes(item.id));
 
   if (remaining.length === 0) {
-    result.textContent = "すべて抽選済みです。リセットしてください。";
+    result.innerHTML = "すべて抽選済みです。<br>リセットしてください。";
     button.disabled = false;
     return;
   }
@@ -631,7 +631,7 @@ function draw() {
 function resetDraw() {
   localStorage.removeItem(storageKey());
 
-  document.getElementById("result").textContent = "リセットしました";
+  document.getElementById("result").textContent = "ALL Clear";
   document.getElementById("itemCount").textContent =
     items.length + " / " + items.length + " 件";
 }
