@@ -82,9 +82,9 @@ h1 {
 main {
   flex: 1;
   min-height: 0;
-  width: min(620px, 100%);
+  width: min(680px, 100%);
   margin: 0 auto;
-  padding: 10px 18px 12px;
+  padding: 10px 8px 12px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -111,7 +111,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 12px 8px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: white;
@@ -305,12 +305,12 @@ main {
   }
 
   main {
-    padding: 8px 14px 10px;
+    padding: 8px 6px 10px;
   }
 
   .draw-area {
     min-height: 100px;
-    padding: 10px;
+    padding: 10px 6px;
   }
 
   .result {
@@ -409,9 +409,19 @@ main {
   <section id="loginPanel" class="panel">
     <h3>管理者ログイン</h3>
 
-    <input id="email" class="field" type="email" placeholder="メールアドレス">
+    <input
+      id="email"
+      class="field"
+      type="email"
+      placeholder="メールアドレス"
+    >
 
-    <input id="password" class="field" type="password" placeholder="パスワード">
+    <input
+      id="password"
+      class="field"
+      type="password"
+      placeholder="パスワード"
+    >
 
     <div class="admin-row">
       <button class="action" onclick="login()">ログイン</button>
@@ -428,7 +438,11 @@ main {
 
     <h3>項目追加</h3>
 
-    <input id="newItem" class="field" placeholder="追加するキャラクター名">
+    <input
+      id="newItem"
+      class="field"
+      placeholder="追加するキャラクター名"
+    >
 
     <button class="action" onclick="addItem()">項目を追加</button>
 
@@ -436,7 +450,12 @@ main {
 
     <h3>TXT一括登録</h3>
 
-    <textarea id="bulkText" class="field" rows="5" placeholder="キャラクター名を1行ずつ入力"></textarea>
+    <textarea
+      id="bulkText"
+      class="field"
+      rows="5"
+      placeholder="キャラクター名を1行ずつ入力"
+    ></textarea>
 
     <button class="action secondary" onclick="importItems()">
       まとめて登録
@@ -449,9 +468,17 @@ main {
     <div id="adminItems" class="item-list"></div>
 
     <div class="admin-row">
-      <button class="action secondary" onclick="loadItems()">一覧を更新</button>
-      <button class="action danger" onclick="logout()">ログアウト</button>
-      <button class="action secondary" onclick="closeAdmin()">閉じる</button>
+      <button class="action secondary" onclick="loadItems()">
+        一覧を更新
+      </button>
+
+      <button class="action danger" onclick="logout()">
+        ログアウト
+      </button>
+
+      <button class="action secondary" onclick="closeAdmin()">
+        閉じる
+      </button>
     </div>
   </section>
 
