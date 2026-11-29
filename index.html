@@ -4,7 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第五人格ルーレット一覧</title>
+<title>サバイバールーレット</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -26,7 +30,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-family: "Zen Maru Gothic", sans-serif;
 }
 
 button, input, textarea, select {
@@ -38,37 +42,35 @@ button {
 }
 
 header {
-  padding: 26px 18px 18px;
+  padding: 30px 18px 24px;
   text-align: center;
 }
 
 h1 {
   margin: 0;
-  font-size: 23px;
+  font-size: 25px;
+  font-weight: 700;
   letter-spacing: .08em;
 }
 
 .subtitle {
-  margin-top: 9px;
+  margin-top: 10px;
   color: var(--muted);
   font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .04em;
 }
 
 main {
   width: min(620px, 100%);
   margin: 0 auto;
-  padding: 12px 18px 40px;
-}
-
-h2 {
-  margin: 0 0 18px;
-  font-size: 20px;
-  letter-spacing: .06em;
+  padding: 16px 18px 40px;
 }
 
 .count {
   color: var(--muted);
   font-size: 12px;
+  font-weight: 500;
   text-align: right;
   margin-bottom: 10px;
 }
@@ -121,13 +123,14 @@ h2 {
   background: white;
   color: #bd6873;
   font-size: 12px;
+  font-weight: 500;
 }
 
 .note {
   margin: 18px 0;
   color: var(--muted);
   font-size: 11px;
-  line-height: 1.8;
+  line-height: 1.9;
   text-align: center;
 }
 
@@ -156,6 +159,7 @@ h2 {
 .panel h3 {
   margin: 0 0 13px;
   font-size: 15px;
+  font-weight: 700;
 }
 
 .field {
@@ -166,6 +170,7 @@ h2 {
   border-radius: 8px;
   background: white;
   color: var(--text);
+  font-size: 13px;
 }
 
 .action {
@@ -175,6 +180,7 @@ h2 {
   background: var(--main);
   color: white;
   font-size: 12px;
+  font-weight: 500;
 }
 
 .action.secondary {
@@ -236,7 +242,7 @@ h2 {
 
 @media(max-width: 420px) {
   h1 {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   main {
@@ -254,14 +260,13 @@ h2 {
 <body>
 
 <header>
-  <h1>第五人格ルーレット一覧</h1>
+  <h1>サバイバールーレット</h1>
   <div class="subtitle">「神童」「心の獣」まで追加済</div>
 </header>
 
 <main>
 
   <section id="lotteryView">
-    <h2>サバイバー</h2>
 
     <div class="count" id="itemCount">読み込み中...</div>
 
@@ -286,6 +291,7 @@ h2 {
     <button class="admin-toggle" onclick="toggleLogin()">
       管理者ログイン
     </button>
+
   </section>
 
   <section id="loginPanel" class="panel">
@@ -387,16 +393,6 @@ function getDrawn() {
 
 function saveDrawn(ids) {
   localStorage.setItem(storageKey(), JSON.stringify(ids));
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
 }
 
 async function loadItems() {
